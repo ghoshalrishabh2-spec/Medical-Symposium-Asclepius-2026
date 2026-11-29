@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive visual explainer showing cancer cell division, evasion of apoptosis, radiation and chemotherapy effects, and remission.">
+<title>Cancer & Apoptosis — From Tumour Growth to Remission</title>
+<style>
+:root{--bg:#07111f;--panel:#101e31;--panel2:#14263c;--ink:#f3f7fc;--muted:#a9bacd;--teal:#65d8cc;--coral:#ff7f79;--amber:#ffc76b;--blue:#74baff;--violet:#b8a1ff;--line:#294158}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 0%,#132a43 0%,#081421 55%,#050c16 100%);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{padding:22px;display:flex;justify-content:center;align-items:flex-start}
+.app{width:min(1440px,100%)}
+header{display:flex;justify-content:space-between;gap:18px;align-items:center;margin:0 0 14px}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);font-weight:800}
+h1{font-size:clamp(22px,3vw,38px);line-height:1.08;letter-spacing:-.035em;margin:7px 0 0;font-weight:760}
+.header-note{font-size:12px;color:var(--muted);text-align:right;max-width:260px;line-height:1.5}
+.stage-shell{border:1px solid #294258;border-radius:20px;overflow:hidden;background:#081522;box-shadow:0 28px 90px #0008}
+.stage-top{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:linear-gradient(90deg,#10243a,#0b1a2a);border-bottom:1px solid #223a50}
+.stage-top .left{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#b6c6d8;font-weight:700}
+.counter{font-variant-numeric:tabular-nums;color:var(--teal);font-size:12px;font-weight:800}
+svg{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#081522}
+#art .scene-layer{opacity:0;pointer-events:none;transition:opacity .55s ease}#art[data-scene="0"] .s0,#art[data-scene="1"] .s1,#art[data-scene="2"] .s2,#art[data-scene="3"] .s3,#art[data-scene="4"] .s4,#art[data-scene="5"] .s5,#art[data-scene="6"] .s6{opacity:1}
+svg text{font-family:Inter,ui-sans-serif,system-ui,sans-serif}
+.cell-membrane{fill:url(#cellFill);stroke:#ff9a8f;stroke-width:3}.cell-nucleus{fill:#754e83;stroke:#d9a7e6;stroke-width:2}.chromatin{fill:none;stroke:#f5c8f2;stroke-width:3;stroke-linecap:round}
+.tumor-cell{transform-box:fill-box;transform-origin:center;animation:cellPulse 3.2s ease-in-out infinite}.tumor-cell:nth-child(2n){animation-delay:-1.1s}.tumor-cell:nth-child(3n){animation-delay:-2.2s}
+@keyframes cellPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.mitosis-cell{fill:url(#cellFill);stroke:#ff9a8f;stroke-width:3}.spindle{stroke:#79c6ec;stroke-width:2;opacity:.85}.chromosome{stroke:#ffd3ed;stroke-width:4;stroke-linecap:round;fill:none}
+.beam{stroke:#ff9c73;stroke-width:18;stroke-linecap:round;opacity:.48;filter:url(#glow);animation:beamPulse 1.1s ease-in-out infinite}.beam-core{stroke:#ffe1a8;stroke-width:4;stroke-linecap:round;opacity:.95}
+@keyframes beamPulse{0%,100%{opacity:.27}50%{opacity:.75}}
+.particle{fill:#7ec3ff;filter:url(#glow);animation:float 3.8s linear infinite}.particle:nth-child(2n){animation-delay:-1.8s}.particle:nth-child(3n){animation-delay:-2.7s}
+@keyframes float{0%{transform:translate(0,0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translate(-100px,70px);opacity:0}}
+.damage-mark{stroke:#ffc76b;stroke-width:5;stroke-linecap:round;filter:url(#glow)}
+.apoptotic{animation:shrink 3s ease-in forwards;transform-box:fill-box;transform-origin:center}@keyframes shrink{0%{transform:scale(1);opacity:1}60%{transform:scale(.72);opacity:.9}100%{transform:scale(.48);opacity:.25}}
+.bleb{fill:#ff9b90;stroke:#ffd0c9;stroke-width:1.5;animation:bleb 1.7s ease-in-out infinite alternate}@keyframes bleb{to{transform:translate(5px,-5px);opacity:.4}}
+.phagocyte{fill:#55bba9;stroke:#a3f0df;stroke-width:3}.phagocyte-inner{fill:#1d6b6a;stroke:#a3f0df;stroke-width:2}
+.tag{font-size:14px;font-weight:750;letter-spacing:.04em}.small{font-size:12px;fill:#b4c5d5}.tiny{font-size:10px;fill:#9aafc3;letter-spacing:.08em}.label{font-size:17px;fill:#eff6fd;font-weight:750}.callout{fill:#10233a;stroke:#34516c;stroke-width:1.5}.callout-coral{fill:#2a1b2b;stroke:#a95762;stroke-width:1.5}.callout-blue{fill:#10273c;stroke:#387eab;stroke-width:1.5}.callout-teal{fill:#102d31;stroke:#398e85;stroke-width:1.5}
+.connector{stroke:#6c829a;stroke-width:2;stroke-dasharray:6 7;fill:none}.flow-arrow{stroke:#69d4c5;stroke-width:3;fill:none;marker-end:url(#arrowTeal)}.damage-arrow{stroke:#ffc76b;stroke-width:3;fill:none;marker-end:url(#arrowAmber)}
+.caption-area{display:grid;grid-template-columns:1.25fr .75fr;gap:14px;padding:16px 18px 18px;background:linear-gradient(180deg,#0c1b2a,#0a1724)}
+.scene-copy{min-width:0}.scene-kicker{font-size:10px;text-transform:uppercase;letter-spacing:.2em;color:var(--teal);font-weight:850}.scene-copy h2{font-size:clamp(18px,2vw,25px);letter-spacing:-.025em;margin:5px 0 7px}.scene-copy p{margin:0;color:#c4d1df;font-size:14px;line-height:1.58;max-width:850px}
+.key-point{border-left:2px solid var(--amber);padding:4px 0 4px 13px;color:#d5e0ec;font-size:12px;line-height:1.5;align-self:center}.key-point strong{display:block;color:var(--amber);font-size:10px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:4px}
+.controls{display:flex;align-items:center;gap:9px;padding:13px 18px;background:#091522;border-top:1px solid #20384d}.control-btn{border:1px solid #36506a;border-radius:11px;background:#14283d;color:#eaf2fb;padding:9px 13px;min-height:38px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:.18s}.control-btn:hover{background:#1d3852;border-color:#5e829f}.control-btn.primary{background:#14534f;border-color:#288a7d;color:#e9fffb}.control-btn:disabled{opacity:.35;cursor:not-allowed}.progress{height:5px;background:#1a2b3d;border-radius:99px;overflow:hidden;flex:1;margin:0 8px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#57d5c7,#ffc76b);transition:width .3s ease}.step-dots{display:flex;gap:6px}.dot{width:7px;height:7px;border-radius:50%;background:#38516a;border:0;padding:0;cursor:pointer}.dot.active{background:var(--teal);box-shadow:0 0 0 3px #65d8cc22}
+.below{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}.info{background:#0d1c2c;border:1px solid #223c52;border-radius:14px;padding:14px 16px}.info h3{font-size:12px;text-transform:uppercase;letter-spacing:.13em;color:var(--teal);margin:0 0 6px}.info p{font-size:12px;line-height:1.55;color:#b8c8d8;margin:0}.script{margin-top:13px;background:#0c1a29;border:1px solid #243d53;border-radius:14px;overflow:hidden}.script summary{cursor:pointer;padding:13px 16px;color:#d9e6f3;font-size:12px;font-weight:750;letter-spacing:.04em}.script-body{padding:0 16px 15px;color:#bdcada;font-size:13px;line-height:1.7}.script-body strong{color:#fff}.footer{padding:11px 3px;color:#8297ac;font-size:10px;line-height:1.55}
+@media(max-width:760px){body{padding:10px}.header-note{display:none}.caption-area{grid-template-columns:1fr}.key-point{border-left:2px solid var(--amber)}.below{grid-template-columns:1fr}.controls{flex-wrap:wrap}.progress{order:5;flex-basis:100%;margin:5px 0}.step-dots{margin-left:auto}.control-btn{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div><div class="eyebrow">Pathology × Oncology · Therapeutic relevance</div><h1>Cancer, Apoptosis & Treatment</h1></div>
+ <div class="header-note">A visual story of tumour growth, cell-death evasion and treatment response</div>
+</header>
+<section class="stage-shell" aria-label="Interactive cancer and apoptosis animation">
+ <div class="stage-top"><div class="left">Tumour cell fate · visual sequence</div><div class="counter" id="counter">01 / 07</div></div>
+ <svg id="art" data-scene="0" viewBox="0 0 1200 675" role="img" aria-label="Animated illustration of cancer cell proliferation, apoptosis evasion, cancer treatment and remission">
+ <defs>
+  <radialGradient id="backGlow"><stop offset="0" stop-color="#17334b"/><stop offset="1" stop-color="#081522"/></radialGradient>
+  <radialGradient id="cellFill"><stop offset="0" stop-color="#a55e81"/><stop offset=".7" stop-color="#8a4d70"/><stop offset="1" stop-color="#553653"/></radialGradient>
+  <radialGradient id="blueFill"><stop offset="0" stop-color="#c4eaff"/><stop offset="1" stop-color="#4ba6dc"/></radialGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <marker id="arrowTeal" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6" fill="none" stroke="#69d4c5" stroke-width="1.5"/></marker>
+  <marker id="arrowAmber" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6" fill="none" stroke="#ffc76b" stroke-width="1.5"/></marker>
+  <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#173047" stroke-width="1" opacity=".42"/></pattern>
+ </defs>
+ <rect width="1200" height="675" fill="url(#backGlow)"/><rect width="1200" height="675" fill="url(#grid)" opacity=".55"/>
+ <g opacity=".55"><path d="M55 570H1145" stroke="#2a465d" stroke-width="1"/><path d="M55 100H1145" stroke="#1b344a" stroke-width="1" stroke-dasharray="3 12"/></g>
+ <!-- Scene 1: tumour population -->
+ <g class="scene-layer s0">
+  <text x="78" y="87" class="tag" fill="#ff9b90">UNCONTROLLED PROLIFERATION</text>
+  <text x="78" y="117" class="small">A clone of abnormal cells expands</text>
+  <g id="tumour-cluster-1" transform="translate(600 345)"></g>
+  <path d="M250 345H382" class="connector"/><path d="M820 345H950" class="connector"/>
+  <g transform="translate(78 450)"><rect width="250" height="76" rx="13" class="callout-coral"/><text x="18" y="29" class="label">Cell division ↑</text><text x="18" y="52" class="small">Cell number increases</text></g>
+  <g transform="translate(870 450)"><rect width="250" height="76" rx="13" class="callout"/><text x="18" y="29" class="label">Cell loss ↓</text><text x="18" y="52" class="small">Damaged cells persist</text></g>
+  <text x="600" y="594" text-anchor="middle" class="tiny">TUMOUR GROWTH = PROLIFERATION OUTPACING CELL ELIMINATION</text>
+ </g>
+ <!-- Scene 2: mitosis -->
+ <g class="scene-layer s1">
+  <text x="77" y="83" class="tag" fill="#ff9b90">CANCER CELLS UNDERGO MITOSIS</text>
+  <text x="77" y="111" class="small">Repeated cell-cycle progression produces daughter cells</text>
+  <g transform="translate(235 318)">
+   <circle r="82" class="mitosis-cell"/><circle r="23" class="cell-nucleus"/><path d="M-12 -12L12 12M-12 12L12 -12" class="chromosome"/><path d="M-58 -48L-18 -17M-58 48L-18 17M58 -48L18 -17M58 48L18 17" class="spindle"/>
+   <text x="0" y="118" text-anchor="middle" class="label">Prophase</text><text x="0" y="140" text-anchor="middle" class="small">Chromosomes condense</text>
+  </g>
+  <path d="M340 318H405" class="flow-arrow"/>
+  <g transform="translate(505 318)">
+   <circle r="82" class="mitosis-cell"/><path d="M-67 0H67" class="spindle"/><path d="M-12 -25L-12 25M0 -29V29M12 -25L12 25" class="chromosome"/><path d="M-63 -52L-14 -5M-63 52L-14 5M63 -52L14 -5M63 52L14 5" class="spindle"/>
+   <text x="0" y="118" text-anchor="middle" class="label">Metaphase</text><text x="0" y="140" text-anchor="middle" class="small">Chromosomes align</text>
+  </g>
+  <path d="M610 318H675" class="flow-arrow"/>
+  <g transform="translate(775 318)">
+   <path d="M-80 0C-80 -55 -39 -82 0 -55C39 -82 80 -55 80 0C80 55 39 82 0 55C-39 82 -80 55 -80 0Z" class="mitosis-cell"/>
+   <path d="M-33 -12L-56 -30M-33 12L-56 30M33 -12L56 -30M33 12L56 30" class="spindle"/><circle cx="-37" cy="0" r="16" class="cell-nucleus"/><circle cx="37" cy="0" r="16" class="cell-nucleus"/>
+   <text x="0" y="118" text-anchor="middle" class="label">Anaphase → cytokinesis</text><text x="0" y="140" text-anchor="middle" class="small">Two daughter cells form</text>
+  </g>
+  <g transform="translate(950 244)"><rect width="180" height="145" rx="14" class="callout-coral"/><text x="18" y="31" class="tag" fill="#ff9b90">IN CANCER</text><text x="18" y="61" class="label">Repeated</text><text x="18" y="84" class="label">rounds of</text><text x="18" y="107" class="label">division</text><text x="18" y="129" class="small">expand the clone</text></g>
+  <path d="M235 520C330 570 690 570 775 520" stroke="#ff9b90" stroke-width="2" stroke-dasharray="5 8" fill="none" opacity=".6"/>
+  <text x="600" y="612" text-anchor="middle" class="tiny">MITOSIS IS NORMAL; THE PROBLEM IS UNCONTROLLED, PERSISTENT PROLIFERATION</text>
+ </g>
+ <!-- Scene 3: apoptosis evasion -->
+ <g class="scene-layer s2">
+  <text x="78" y="83" class="tag" fill="#ff9b90">THE APOPTOSIS ESCAPE</text>
+  <text x="78" y="111" class="small">Cancer cells can acquire survival advantages that blunt cell-death signals</text>
+  <g transform="translate(90 205)"><rect width="220" height="100" rx="15" class="callout-blue"/><text x="18" y="34" class="label">DNA / cell stress</text><text x="18" y="60" class="small">Damage is detected</text><text x="18" y="80" class="tiny">PRO-DEATH SIGNAL</text></g>
+  <path d="M310 255H420" class="connector"/>
+  <g transform="translate(420 205)"><rect width="250" height="100" rx="15" class="callout-coral"/><text x="18" y="34" class="label">Survival advantage</text><text x="18" y="61" class="small">e.g. p53 loss / ↑ BCL-2</text><text x="18" y="81" class="tiny">APOPTOSIS IS EVADED</text></g>
+  <path d="M670 255H780" class="connector"/>
+  <g transform="translate(780 205)"><rect width="310" height="100" rx="15" class="callout"/><text x="18" y="34" class="label">Apoptosis reduced</text><text x="18" y="61" class="small">Abnormal cells survive</text><text x="18" y="81" class="tiny">CLONAL PERSISTENCE</text></g>
+  <g transform="translate(710 190)"><path d="M0 49V130" stroke="#ff7f79" stroke-width="8" stroke-linecap="round"/><path d="M-15 49H15" stroke="#ff7f79" stroke-width="8" stroke-linecap="round"/><text x="0" y="157" text-anchor="middle" class="tiny" fill="#ff9b90">EVASION</text></g>
+  <g transform="translate(150 410)"><circle cx="88" cy="70" r="62" class="cell-membrane"/><circle cx="88" cy="70" r="23" class="cell-nucleus"/><path d="M75 60l26 20m-26 0l26-20" class="chromatin"/><rect x="180" y="28" width="210" height="85" rx="12" class="callout-coral"/><text x="198" y="60" class="label">BCL-2 ↑</text><text x="198" y="85" class="small">pro-survival signal</text><path d="M150 70H180" class="connector"/></g>
+  <g transform="translate(680 410)"><rect width="360" height="125" rx="14" class="callout"/><text x="20" y="32" class="tag" fill="#ffc76b">KEY IDEA</text><text x="20" y="63" class="label">The cell avoids elimination</text><text x="20" y="91" class="small">Damaged cells may keep dividing</text><text x="20" y="111" class="small">instead of undergoing apoptosis.</text></g>
+  <text x="600" y="611" text-anchor="middle" class="tiny">EXAMPLES OF EVASION MECHANISMS — NOT EVERY CANCER HAS THE SAME DEFECT</text>
+ </g>
+ <!-- Scene 4: radiation -->
+ <g class="scene-layer s3">
+  <text x="78" y="83" class="tag" fill="#ffc76b">RADIOTHERAPY</text><text x="78" y="111" class="small">Focused ionising radiation damages tumour-cell DNA</text>
+  <g id="tumour-rad" transform="translate(705 365)"></g>
+  <path d="M90 258L450 348" class="beam"/><path d="M90 258L450 348" class="beam-core"/><path d="M80 220L120 230M78 280L120 276M95 190L130 218" stroke="#ffc76b" stroke-width="3"/>
+  <g transform="translate(78 355)"><rect width="238" height="100" rx="14" class="callout"/><text x="18" y="34" class="label">Radiation beam</text><text x="18" y="60" class="small">Energy directed at</text><text x="18" y="80" class="small">the tumour region</text></g>
+  <g transform="translate(910 160)"><rect width="220" height="105" rx="14" class="callout-coral"/><text x="18" y="34" class="label">DNA damage</text><text x="18" y="60" class="small">May activate a cell-</text><text x="18" y="80" class="small">death response</text></g>
+  <g transform="translate(920 475)"><path d="M0 0l12 -20 12 20 12 -20" class="damage-mark"/><text x="55" y="0" class="small">Broken DNA strands</text></g>
+  <path d="M840 300C900 330 900 405 850 445" class="damage-arrow"/>
+  <text x="600" y="605" text-anchor="middle" class="tiny">RADIATION CAN TRIGGER APOPTOSIS; IT CAN ALSO CAUSE OTHER FORMS OF CELL DEATH</text>
+ </g>
+ <!-- Scene 5: chemotherapy -->
+ <g class="scene-layer s4">
+  <text x="78" y="83" class="tag" fill="#74baff">CHEMOTHERAPY</text><text x="78" y="111" class="small">Cytotoxic drugs reach tumour cells through the circulation</text>
+  <g id="tumour-chemo" transform="translate(650 360)"></g>
+  <g id="drug-particles">
+   <circle class="particle" cx="140" cy="210" r="8"/><circle class="particle" cx="210" cy="330" r="7"/><circle class="particle" cx="330" cy="170" r="6"/><circle class="particle" cx="420" cy="450" r="8"/><circle class="particle" cx="500" cy="225" r="6"/><circle class="particle" cx="250" cy="500" r="7"/><circle class="particle" cx="390" cy="300" r="5"/>
+  </g>
+  <g transform="translate(78 390)"><rect width="270" height="113" rx="14" class="callout-blue"/><text x="18" y="35" class="label">Drug exposure</text><text x="18" y="64" class="small">Many agents damage DNA;</text><text x="18" y="85" class="small">others disrupt mitosis</text></g>
+  <g transform="translate(900 175)"><rect width="250" height="104" rx="14" class="callout"/><text x="18" y="34" class="label">Cellular stress</text><text x="18" y="62" class="small">DNA damage or</text><text x="18" y="82" class="small">mitotic disruption</text></g>
+  <path d="M900 300C860 330 840 370 815 405" class="damage-arrow"/>
+  <text x="600" y="605" text-anchor="middle" class="tiny">CHEMOTHERAPY IS A BROAD GROUP — MECHANISMS DIFFER BETWEEN DRUG CLASSES</text>
+ </g>
+ <!-- Scene 6: apoptosis & clearance -->
+ <g class="scene-layer s5">
+  <text x="78" y="83" class="tag" fill="#65d8cc">TREATMENT RESPONSE</text><text x="78" y="111" class="small">In susceptible tumour cells, treatment stress can still lead to apoptosis</text>
+  <g transform="translate(350 350)">
+   <circle r="90" class="cell-membrane apoptotic"/><circle r="34" class="cell-nucleus apoptotic"/><path d="M-19 -9l16 19m2 -22l18 22m-35 3l17 -15" class="chromatin apoptotic"/>
+   <circle cx="-88" cy="-49" r="10" class="bleb"/><circle cx="83" cy="-53" r="8" class="bleb"/><circle cx="-86" cy="60" r="7" class="bleb"/><circle cx="91" cy="52" r="9" class="bleb"/>
+  </g>
+  <path d="M465 350H635" class="flow-arrow"/>
+  <g transform="translate(735 350)"><circle r="73" class="phagocyte"/><circle cx="-14" cy="-8" r="31" class="phagocyte-inner"/><circle cx="35" cy="-42" r="8" fill="#ff9b90"/><circle cx="44" cy="-20" r="6" fill="#ff9b90"/><circle cx="28" cy="-7" r="5" fill="#ff9b90"/><text x="0" y="105" text-anchor="middle" class="label">Clearance</text><text x="0" y="127" text-anchor="middle" class="small">Cell fragments engulfed</text></g>
+  <g transform="translate(870 205)"><rect width="260" height="100" rx="14" class="callout-teal"/><text x="18" y="34" class="label">Apoptosis</text><text x="18" y="62" class="small">Cell shrinks, fragments</text><text x="18" y="82" class="small">and is cleared</text></g>
+  <g transform="translate(90 490)"><rect width="410" height="64" rx="12" class="callout"/><text x="18" y="27" class="small">Treatment does not remove every resistance mechanism.</text><text x="18" y="48" class="small">Some cancer cells may survive or remain resistant.</text></g>
+  <text x="600" y="610" text-anchor="middle" class="tiny">THE EXACT RESPONSE DEPENDS ON TUMOUR TYPE, BIOLOGY AND TREATMENT SENSITIVITY</text>
+ </g>
+ <!-- Scene 7: remission -->
+ <g class="scene-layer s6">
+  <text x="78" y="83" class="tag" fill="#65d8cc">FROM CELL DEATH TO REMISSION</text><text x="78" y="111" class="small">When enough tumour cells are eliminated, the overall tumour burden falls</text>
+  <g id="tumour-remission" transform="translate(370 360)"></g>
+  <path d="M560 360H705" class="flow-arrow"/>
+  <g transform="translate(755 218)"><rect width="355" height="260" rx="20" class="callout-teal"/><text x="26" y="48" class="tag" fill="#65d8cc">CLINICAL OUTCOME</text><text x="26" y="94" font-size="36" font-weight="800" fill="#f4fffd">Remission</text><text x="26" y="132" class="small">Partial remission:</text><text x="26" y="153" class="small">tumour burden has decreased.</text><text x="26" y="190" class="small">Complete remission:</text><text x="26" y="211" class="small">no disease is detectable by</text><text x="26" y="232" class="small">current clinical tests.</text></g>
+  <g transform="translate(85 485)"><rect width="500" height="65" rx="12" class="callout"/><text x="18" y="27" class="label">Remission is not always a cure</text><text x="18" y="49" class="small">Ongoing surveillance may be needed because relapse can occur.</text></g>
+  <text x="600" y="610" text-anchor="middle" class="tiny">TREATMENT → FEWER VIABLE TUMOUR CELLS → LOWER TUMOUR BURDEN → REMISSION</text>
+ </g>
+ </svg>
+ <div class="caption-area">
+  <div class="scene-copy"><div class="scene-kicker" id="scene-kicker">01 · The central imbalance</div><h2 id="scene-title">Cancer grows when cell production exceeds cell elimination</h2><p id="scene-text">An abnormal cell clone expands when proliferation continues and damaged cells are not effectively removed. Apoptosis is one of the safeguards that normally limits this accumulation.</p></div>
+  <div class="key-point"><strong>Remember</strong><span id="scene-point">The key imbalance is more cells being produced than eliminated.</span></div>
+ </div>
+ <div class="controls">
+  <button class="control-btn" id="prev" type="button" aria-label="Previous scene">← Back</button>
+  <button class="control-btn primary" id="play" type="button">▶ Play sequence</button>
+  <button class="control-btn" id="next" type="button" aria-label="Next scene">Next →</button>
+  <div class="progress" aria-label="Animation progress"><div class="progress-fill" id="progress-fill"></div></div>
+  <div class="step-dots" id="dots" aria-label="Choose a scene"></div>
+ </div>
+</section>
+<div class="below">
+ <div class="info"><h3>Scientific accuracy note</h3><p>Cancer cells may evade apoptosis through different abnormalities, including p53-pathway defects or increased anti-apoptotic BCL-2 activity. Radiation and many chemotherapy agents can induce cell death, but not all tumours respond and not all treatments work through apoptosis alone.</p></div>
+ <div class="info"><h3>What the animation is illustrating</h3><p>The apoptosis-escape block helps malignant cells survive. Treatment-induced damage can activate cell death in responsive cells; if tumour burden falls sufficiently, the patient may achieve partial or complete remission. The block itself does not cause remission.</p></div>
+</div>
+<details class="script">
+ <summary>Open the concise voice-over script</summary>
+ <div class="script-body">
+  <p><strong>1. Tumour growth:</strong> Cancer develops when abnormal cells continue to proliferate and avoid normal mechanisms that eliminate damaged cells.</p>
+  <p><strong>2. Mitosis:</strong> These cells repeatedly pass through mitosis, producing daughter cells and expanding the tumour population.</p>
+  <p><strong>3. Apoptosis evasion:</strong> Cancer cells may escape programmed cell death through mechanisms such as p53 dysfunction or increased BCL-2 activity. Damaged cells can therefore survive instead of being eliminated.</p>
+  <p><strong>4. Radiation:</strong> Radiotherapy damages tumour-cell DNA and can trigger cell-death pathways.</p>
+  <p><strong>5. Chemotherapy:</strong> Many cytotoxic drugs damage DNA, while others interfere with cell division. These stresses can lead to tumour-cell death.</p>
+  <p><strong>6. Response:</strong> In treatment-sensitive cells, apoptosis may occur and cell fragments are cleared. Some resistant cells may survive.</p>
+  <p><strong>7. Remission:</strong> When treatment reduces the tumour burden, the disease may enter partial or complete remission. Remission does not always mean cure.</p>
+ </div>
+</details>
+<div class="footer">Educational illustration only. Tumour biology and treatment response vary by cancer type, stage and individual. The animation is a conceptual overview, not a patient-specific treatment guide.</div>
+</div>
+<script>
+const scenes=[
+ {k:'01 · The central imbalance',t:'Cancer grows when cell production exceeds cell elimination',d:'An abnormal cell clone expands when proliferation continues and damaged cells are not effectively removed. Apoptosis is one of the safeguards that normally limits this accumulation.',p:'The key imbalance is more cells being produced than eliminated.'},
+ {k:'02 · Mitosis',t:'Cancer cells repeatedly divide to produce daughter cells',d:'Mitosis itself is a normal process. In cancer, abnormal cells keep progressing through the cell cycle, so repeated rounds of division expand the tumour population.',p:'Cancer is not caused by mitosis alone; it is uncontrolled and persistent proliferation.'},
+ {k:'03 · Evasion of apoptosis',t:'Cancer cells can acquire a survival advantage',d:'Defects in pathways such as p53 signalling, or increased anti-apoptotic proteins such as BCL-2, can blunt the cell-death response. Abnormal cells may survive when they should be eliminated.',p:'The apoptosis block helps cancer cells persist; it does not cause remission.'},
+ {k:'04 · Radiation therapy',t:'Radiation can damage tumour-cell DNA',d:'Ionising radiation causes DNA damage. In susceptible tumour cells, this damage can activate cell-death responses, including apoptosis. Radiation can also cause other forms of cell death.',p:'Radiotherapy creates damaging stress; response depends on tumour sensitivity and repair capacity.'},
+ {k:'05 · Chemotherapy',t:'Chemotherapy disrupts tumour-cell survival and division',d:'Many cytotoxic drugs damage DNA; others disrupt the machinery needed for mitosis. These stresses can stop proliferation and may trigger apoptosis in susceptible tumour cells.',p:'Chemotherapy is a broad group: its mechanisms differ between drug classes.'},
+ {k:'06 · Tumour-cell elimination',t:'Responsive tumour cells can undergo apoptosis and be cleared',d:'When treatment-induced stress overcomes a cell’s survival capacity, the cell may undergo apoptosis. Cell fragments are then cleared. Some resistant cells can remain, so response is variable.',p:'Treatment can trigger cell death without reversing every underlying cancer defect.'},
+ {k:'07 · Clinical outcome',t:'A fall in tumour burden can lead to remission',d:'If treatment eliminates enough tumour cells, measurable disease can decrease or disappear. Partial remission means disease has reduced; complete remission means no disease is detectable by current tests. Remission is not always a cure.',p:'Remission is an observed clinical response—not a direct molecular step.'}
+];
+const art=document.getElementById('art'),title=document.getElementById('scene-title'),desc=document.getElementById('scene-text'),point=document.getElementById('scene-point'),kicker=document.getElementById('scene-kicker'),counter=document.getElementById('counter'),fill=document.getElementById('progress-fill'),dots=document.getElementById('dots'),play=document.getElementById('play'),prev=document.getElementById('prev'),next=document.getElementById('next');
+let index=0,timer=null;
+function cell(x,y,r=39,extra=''){return `<g transform="translate(${x} ${y})"><g class="tumor-cell ${extra}"><circle r="${r}" class="cell-membrane"/><circle r="${r*.38}" class="cell-nucleus"/><path d="M-${r*.16} -${r*.09}l${r*.25} ${r*.22}m-${r*.2} ${r*.1}l${r*.28} -${r*.28}" class="chromatin"/></g></g>`}
+function tumourMarkup(scale=1,rad=false){let pts=[[0,0],[76,0],[-76,0],[38,67],[-38,67],[0,-76],[76,-67],[-76,-67],[118,38],[-118,38],[118,-38],[-118,-38],[38,134],[-38,134],[0,-145],[155,0],[-155,0],[150,85],[-150,85],[0,205]];return pts.map((p,i)=>cell(p[0]*scale,p[1]*scale,rad?31:36,i===2?'apoptotic':'')).join('')}
+document.getElementById('tumour-cluster-1').innerHTML=tumourMarkup(.88);
+document.getElementById('tumour-rad').innerHTML=tumourMarkup(.82,true);
+document.getElementById('tumour-chemo').innerHTML=tumourMarkup(.84,true);
+document.getElementById('tumour-remission').innerHTML=[[0,0],[62,0],[-62,0],[30,54],[-30,54],[0,-62]].map((p,i)=>cell(p[0],p[1],i===0?29:26,i===1?'apoptotic':'')).join('');
+scenes.forEach((s,i)=>{let b=document.createElement('button');b.className='dot'+(i===0?' active':'');b.type='button';b.setAttribute('aria-label','Go to scene '+(i+1));b.addEventListener('click',()=>{stop();show(i)});dots.appendChild(b)});
+function show(i){index=Math.max(0,Math.min(scenes.length-1,i));const s=scenes[index];art.dataset.scene=index;kicker.textContent=s.k;title.textContent=s.t;desc.textContent=s.d;point.textContent=s.p;counter.textContent=String(index+1).padStart(2,'0')+' / '+String(scenes.length).padStart(2,'0');fill.style.width=((index+1)/scenes.length*100)+'%';[...dots.children].forEach((d,n)=>d.classList.toggle('active',n===index));prev.disabled=index===0;next.disabled=index===scenes.length-1;if(index===scenes.length-1&&timer)stop()}
+function stop(){if(timer){clearInterval(timer);timer=null}play.textContent='▶ Play sequence'}
+function start(){if(timer){stop();return}if(index===scenes.length-1)show(0);play.textContent='Ⅱ Pause';timer=setInterval(()=>{if(index<scenes.length-1)show(index+1);else stop()},6500)}
+play.addEventListener('click',start);prev.addEventListener('click',()=>{stop();show(index-1)});next.addEventListener('click',()=>{stop();show(index+1)});show(0);
+</script>
+</body>
+</html>
