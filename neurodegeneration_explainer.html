@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<title>Neurology | Cell Fate, Brain Tumours & Neurodegeneration</title>
+<style>
+:root{--bg:#071426;--panel:#10223a;--panel2:#132a46;--ink:#edf5ff;--muted:#9db1c9;--cyan:#69d7e8;--blue:#7fa7ff;--violet:#c09aff;--amber:#ffc66e;--red:#ff7b87;--green:#83e0b2;--line:#2b4665}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{display:flex;justify-content:center;padding:22px}
+.app{width:min(1160px,100%);display:flex;flex-direction:column;gap:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px}.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);font-weight:800}.top h1{font-size:clamp(21px,3vw,32px);line-height:1.12;margin:7px 0 0}.top p{margin:6px 0 0;color:var(--muted);font-size:13px}.pill{border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:#bdd0e6;font-size:12px;white-space:nowrap}
+.stage{position:relative;aspect-ratio:16/9;min-height:360px;max-height:690px;overflow:hidden;border:1px solid #263f5e;border-radius:20px;background:radial-gradient(ellipse at 52% 42%,#17395a 0,#0c2038 48%,#071426 100%);box-shadow:0 22px 60px #0006}
+.scene{position:absolute;inset:0;padding:clamp(16px,3vw,34px);display:none;grid-template-columns:1.03fr .97fr;gap:20px;align-items:center}.scene.active{display:grid;animation:fade .45s ease both}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.scene.single{grid-template-columns:1fr}.copy{z-index:2;max-width:540px}.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--cyan);margin-bottom:9px}.copy h2{font-size:clamp(24px,3.2vw,40px);line-height:1.05;margin:0 0 12px;letter-spacing:-.025em}.copy p{font-size:clamp(13px,1.35vw,16px);line-height:1.55;color:#c3d2e4;margin:0 0 14px}.callout{border-left:3px solid var(--cyan);padding:10px 13px;background:#ffffff0a;border-radius:0 10px 10px 0;color:#e8f3ff;font-size:13px;line-height:1.45;margin-top:12px}.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.tag{border:1px solid #496483;background:#102743cc;color:#cfe2f8;padding:6px 9px;border-radius:8px;font-size:11px}.tag.red{border-color:#97505d;color:#ffd9dc}.tag.amber{border-color:#8a6b3b;color:#ffe2b3}.art{width:100%;height:100%;min-height:250px;display:flex;align-items:center;justify-content:center;position:relative}.art svg{width:100%;height:100%;max-height:440px;overflow:visible}.caption{position:absolute;left:10px;bottom:3px;color:#8fa8c5;font-size:10px;letter-spacing:.04em}
+.controls{display:flex;align-items:center;gap:10px;justify-content:space-between;border:1px solid var(--line);background:#0d1d32;border-radius:15px;padding:10px 12px}.left-controls,.right-controls{display:flex;align-items:center;gap:8px}.btn{cursor:pointer;border:1px solid #355170;background:#142c48;color:#eaf4ff;padding:10px 14px;border-radius:10px;font-weight:700;font-size:12px}.btn:hover{background:#1b3a5e}.btn.primary{background:#d9f4f7;color:#092033;border-color:#d9f4f7}.btn:disabled{opacity:.35;cursor:not-allowed}.progress{display:flex;gap:5px;align-items:center}.dot{width:7px;height:7px;border:0;border-radius:99px;background:#46617e;padding:0;cursor:pointer}.dot.active{width:23px;background:var(--cyan)}.counter{color:#9cb2ca;font-size:12px;font-variant-numeric:tabular-nums;min-width:42px;text-align:center}
+.note{font-size:11px;color:#8fa6c0;text-align:center;line-height:1.45}.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:10px;color:#afc2d8;margin-top:8px}.legend span{display:flex;align-items:center;gap:5px}.swatch{width:8px;height:8px;border-radius:50%;display:inline-block}.source{font-size:10px;color:#7890aa;line-height:1.4}
+/* SVG animation */
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.1s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.09);opacity:.72}}
+.divide{transform-box:fill-box;transform-origin:center;animation:divide 3.4s ease-in-out infinite}@keyframes divide{0%,22%{transform:translateX(0) scale(1)}48%{transform:translateX(-14px) scale(.82)}70%,100%{transform:translateX(-27px) scale(.76)}}
+.daughter{animation:appear 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes appear{0%,42%{opacity:0;transform:scale(.5)}62%,100%{opacity:1;transform:scale(1)}}
+.float{animation:float 5s ease-in-out infinite}@keyframes float{50%{transform:translateY(-9px)}}
+.drift{animation:drift 7s linear infinite}@keyframes drift{to{transform:translate(15px,-12px)}}
+.fadecell{animation:fadecell 5s ease-in-out infinite}@keyframes fadecell{0%,30%{opacity:1}65%,100%{opacity:.12}}
+.breaklink{stroke-dasharray:7 9;animation:dash 2.5s linear infinite}@keyframes dash{to{stroke-dashoffset:-32}}
+@media(max-width:760px){body{padding:10px}.stage{aspect-ratio:auto;min-height:620px}.scene{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:2px;align-content:start}.scene .art{min-height:230px;max-height:300px}.copy h2{font-size:27px}.controls{flex-wrap:wrap}.left-controls,.right-controls{flex:1}.right-controls{justify-content:flex-end}.pill{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top">
+  <div><div class="eyebrow">Medical symposium · Neuropathology</div><h1>Cell Fate in the Brain</h1><p>Brain tumours, Alzheimer’s disease and Parkinson’s disease</p></div>
+  <div class="pill">Interactive visual explainer · 10 scenes</div>
+ </header>
+ <main class="stage" aria-live="polite">
+  <!-- 1 -->
+  <section class="scene active" data-title="The brain has different cell fates">
+   <div class="copy"><div class="kicker">01 · Overview</div><h2>One organ.<br>Different cellular failures.</h2><p>In the brain, disease can arise when some cells divide uncontrollably, while others progressively lose function and die.</p><div class="callout"><b>Key distinction:</b> mature neurons are generally post-mitotic. Brain tumour growth usually involves dividing tumour cells, often with glial or precursor-cell features—not mature neurons repeatedly undergoing mitosis.</div><div class="tags"><span class="tag amber">Tumour: excess proliferation</span><span class="tag red">Neurodegeneration: neuronal loss</span></div></div>
+   <div class="art"><svg viewBox="0 0 520 380" role="img" aria-label="Brain connected to three disease pathways">
+    <defs><radialGradient id="brainG"><stop stop-color="#a5c9ff"/><stop offset="1" stop-color="#5476b2"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <path d="M249 62 C205 30 145 57 148 108 C98 116 99 183 137 201 C116 249 162 290 207 274 C225 313 286 311 300 274 C351 295 397 255 377 209 C421 175 398 117 360 111 C362 61 303 38 272 65Z" fill="url(#brainG)" opacity=".24" stroke="#9dc2ff" stroke-width="3"/>
+    <path d="M260 69 C235 94 236 118 259 135 C239 157 240 190 260 205 C240 229 248 254 265 275 M260 135 C286 119 307 129 315 151 M260 205 C290 187 326 198 336 220 M260 94 C284 74 317 83 326 104 M203 101 C216 119 215 140 196 153 M185 193 C205 184 222 195 226 216" fill="none" stroke="#a9caff" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+    <circle cx="260" cy="177" r="57" fill="#112943" stroke="#7f9fc8" stroke-width="2"/><text x="260" y="171" fill="#eaf4ff" text-anchor="middle" font-size="15" font-weight="700">BRAIN</text><text x="260" y="191" fill="#a9c2de" text-anchor="middle" font-size="10">cell fate</text>
+    <path d="M218 212 Q167 268 108 294 M302 212 Q355 268 416 294" stroke="#6d91bd" stroke-width="2" stroke-dasharray="5 6" fill="none"/>
+    <g class="pulse"><circle cx="108" cy="294" r="37" fill="#5a3b26" stroke="#ffc66e" stroke-width="2"/><circle cx="108" cy="294" r="19" fill="#ffc66e" opacity=".82"/><path d="M98 276 L116 312 M116 276 L98 312" stroke="#7e4b25" stroke-width="3"/></g><text x="108" y="350" fill="#ffd99f" text-anchor="middle" font-size="12" font-weight="700">Brain tumour</text>
+    <g class="pulse"><circle cx="416" cy="294" r="37" fill="#482e55" stroke="#d0a0ff" stroke-width="2"/><path d="M402 292 q-11 -19 7 -22 q13 -2 15 12 q15 -5 17 9 q1 14 -13 14 q-15 13 -26 -1Z" fill="#d2a2ff" opacity=".8"/></g><text x="416" y="350" fill="#e0c4ff" text-anchor="middle" font-size="12" font-weight="700">Neurodegeneration</text>
+   </svg><div class="caption">Conceptual illustration · not to scale</div></div>
+  </section>
+  <!-- 2 -->
+  <section class="scene" data-title="Normal neural tissue">
+   <div class="copy"><div class="kicker">02 · Normal reference</div><h2>Neurons communicate.<br>They do not normally divide.</h2><p>A mature neuron maintains long processes and synaptic connections. Most mature neurons remain outside the cell cycle, so they are not routinely replaced by mitosis.</p><div class="callout">The contrast matters: tumour proliferation and neurodegenerative neuronal loss are different pathological processes.</div><div class="tags"><span class="tag">Synapses</span><span class="tag">Neuronal networks</span><span class="tag">Post-mitotic cell</span></div></div>
+   <div class="art"><svg viewBox="0 0 520 380" role="img" aria-label="Healthy neuron with dendrites, cell body and axon">
+    <g fill="none" stroke="#80cbe5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M220 181 C164 155 147 122 106 105 M178 157 C157 116 163 91 146 68 M183 208 C135 222 111 256 83 275 M225 142 C214 108 235 83 230 55 M267 182 C320 173 354 165 401 177 C438 188 450 188 478 187"/><path d="M106 105 l-20 -18 M106 105 l-27 4 M146 68 l-21 -19 M146 68 l3 -27 M83 275 l-27 14 M83 275 l-3 24 M230 55 l-12 -21 M230 55 l18 -20" stroke-width="3"/></g>
+    <circle cx="225" cy="181" r="53" fill="#23617d" stroke="#7de0ed" stroke-width="3"/><circle cx="226" cy="181" r="20" fill="#a8e8ed" opacity=".85"/><circle cx="226" cy="181" r="7" fill="#18354c"/>
+    <path d="M400 177 l13 -13 M400 177 l13 14 M438 187 l14 -13 M438 187 l15 14 M478 187 l13 -12 M478 187 l13 13" stroke="#80cbe5" stroke-width="4" stroke-linecap="round"/>
+    <g class="float" fill="#ffd27f"><circle cx="319" cy="174" r="5"/><circle cx="344" cy="170" r="5"/><circle cx="370" cy="174" r="5"/></g>
+    <text x="225" y="258" fill="#a8dce8" text-anchor="middle" font-size="12">cell body</text><text x="376" y="218" fill="#a8dce8" text-anchor="middle" font-size="12">axon</text><text x="92" y="324" fill="#a8dce8" text-anchor="middle" font-size="12">dendrites</text><text x="358" y="128" fill="#ffd27f" text-anchor="middle" font-size="11">signal</text>
+   </svg><div class="caption">Healthy neuron · schematic</div></div>
+  </section>
+  <!-- 3 -->
+  <section class="scene" data-title="Brain tumour proliferation">
+   <div class="copy"><div class="kicker">03 · Brain tumour</div><h2>When tumour cells<br>keep dividing</h2><p>Abnormal genetic changes can drive brain tumour cells—such as glial-lineage tumour cells—to repeatedly enter the cell cycle and form an expanding mass.</p><div class="callout"><b>Apoptosis evasion:</b> tumour cells may acquire changes that weaken cell-death safeguards, including p53-pathway dysfunction or increased anti-apoptotic signalling. Damaged cells then survive when they should be removed.</div><div class="tags"><span class="tag amber">Uncontrolled mitosis</span><span class="tag red">Apoptosis resistance</span></div></div>
+   <div class="art"><svg viewBox="0 0 520 380" role="img" aria-label="Tumour precursor cells dividing into a growing cluster">
+    <g class="pulse"><circle cx="86" cy="178" r="39" fill="#78502c" stroke="#ffc66e" stroke-width="3"/><circle cx="86" cy="178" r="14" fill="#ffd58e"/><path d="M66 160 l40 36 M106 160 l-40 36" stroke="#5e381f" stroke-width="3"/></g>
+    <path d="M130 178 H178" stroke="#ffd27f" stroke-width="3" stroke-dasharray="6 6"/><path d="M168 169 l12 9 -12 9" fill="none" stroke="#ffd27f" stroke-width="3"/>
+    <g class="divide"><circle cx="220" cy="178" r="33" fill="#87562c" stroke="#ffc66e" stroke-width="3"/><ellipse cx="220" cy="178" rx="10" ry="17" fill="#ffe0a4"/><path d="M220 145 V211" stroke="#69401f" stroke-width="2"/></g>
+    <g class="daughter"><circle cx="274" cy="146" r="25" fill="#87562c" stroke="#ffc66e" stroke-width="3"/><circle cx="274" cy="146" r="9" fill="#ffe0a4"/></g><g class="daughter" style="animation-delay:.2s"><circle cx="274" cy="213" r="25" fill="#87562c" stroke="#ffc66e" stroke-width="3"/><circle cx="274" cy="213" r="9" fill="#ffe0a4"/></g>
+    <g class="pulse" opacity=".95"><circle cx="345" cy="139" r="26" fill="#925b30" stroke="#ffc66e" stroke-width="2"/><circle cx="385" cy="180" r="29" fill="#925b30" stroke="#ffc66e" stroke-width="2"/><circle cx="342" cy="222" r="27" fill="#925b30" stroke="#ffc66e" stroke-width="2"/><circle cx="431" cy="136" r="22" fill="#925b30" stroke="#ffc66e" stroke-width="2"/><circle cx="442" cy="223" r="22" fill="#925b30" stroke="#ffc66e" stroke-width="2"/><g fill="#ffe0a4"><circle cx="345" cy="139" r="8"/><circle cx="385" cy="180" r="9"/><circle cx="342" cy="222" r="8"/><circle cx="431" cy="136" r="7"/><circle cx="442" cy="223" r="7"/></g></g>
+    <text x="86" y="246" fill="#ffd99f" text-anchor="middle" font-size="11">abnormal cell</text><text x="220" y="244" fill="#ffd99f" text-anchor="middle" font-size="11">mitosis</text><text x="390" y="279" fill="#ffd99f" text-anchor="middle" font-size="12" font-weight="700">expanding tumour</text>
+    <path d="M350 297 Q390 325 454 297" fill="none" stroke="#ff8d91" stroke-width="2" stroke-dasharray="5 5"/><text x="400" y="342" fill="#ffb7b9" font-size="11" text-anchor="middle">pressure / infiltration</text>
+   </svg><div class="caption">Tumour-cell proliferation · simplified schematic</div></div>
+  </section>
+  <!-- 4 -->
+  <section class="scene" data-title="Brain tumour effects">
+   <div class="copy"><div class="kicker">04 · Brain tumour effects</div><h2>A growing mass disrupts<br>nearby brain function.</h2><p>Symptoms depend on the tumour’s site, size and growth pattern. They can arise from pressure on tissue, infiltration, oedema or disturbed neural networks—not simply from apoptosis.</p><div class="callout"><b>Possible manifestations:</b> headache, seizures, weakness, visual or speech changes, imbalance, and changes in behaviour or concentration.</div><div class="tags"><span class="tag">Location-dependent signs</span><span class="tag">Mass effect</span><span class="tag">Network disruption</span></div></div>
+   <div class="art"><svg viewBox="0 0 520 380" role="img" aria-label="Brain tumour mass pressing on surrounding neural tissue">
+    <path d="M236 45 C192 22 143 55 151 97 C105 103 101 158 130 182 C105 228 144 274 192 256 C215 292 274 289 291 255 C335 275 382 242 364 199 C404 169 380 112 346 107 C346 62 286 31 260 54Z" fill="#4d73a4" opacity=".23" stroke="#93baff" stroke-width="3"/>
+    <path d="M238 66 C216 102 238 121 258 139 C234 160 243 190 259 208 C242 230 252 246 267 261 M258 139 Q299 120 326 151 M259 208 Q300 191 331 215 M191 100 Q213 119 196 144 M160 186 Q199 173 214 199" fill="none" stroke="#86aee2" stroke-width="4" stroke-linecap="round"/>
+    <g class="pulse"><path d="M275 114 Q316 84 341 118 Q372 133 354 163 Q370 193 339 209 Q329 239 296 222 Q266 239 254 205 Q226 182 251 158 Q242 126 275 114Z" fill="#a9505b" stroke="#ff9a9f" stroke-width="3"/><g fill="#ffd0a1"><circle cx="279" cy="148" r="9"/><circle cx="315" cy="129" r="8"/><circle cx="336" cy="171" r="9"/><circle cx="299" cy="197" r="8"/><circle cx="267" cy="185" r="7"/></g></g>
+    <path d="M363 164 Q415 142 455 121 M354 204 Q412 237 457 258" stroke="#ff8b94" stroke-width="2" stroke-dasharray="5 5" fill="none"/><text x="420" y="105" fill="#ffc2c6" font-size="11" text-anchor="middle">seizures</text><text x="421" y="278" fill="#ffc2c6" font-size="11" text-anchor="middle">weakness / imbalance</text>
+    <text x="296" y="303" fill="#ffd4d7" text-anchor="middle" font-size="12" font-weight="700">mass effect</text>
+   </svg><div class="caption">Symptoms vary with tumour location and extent</div></div>
+  </section>
+  <!-- 5 -->
+  <section class="scene" data-title="Alzheimer's disease">
+   <div class="copy"><div class="kicker">05 · Alzheimer’s disease</div><h2>Protein build-up.<br>Synapses fail. Neurons are lost.</h2><p>Abnormal amyloid-β accumulates between neurons as plaques, while abnormal tau forms tangles inside neurons. These changes disrupt cell function and communication.</p><div class="callout">Misfolded-protein burden can contribute to ER stress. The unfolded-protein response is initially protective; if stress persists and adaptation fails, apoptosis may contribute to neuronal loss.</div><div class="tags"><span class="tag amber">Amyloid-β plaques</span><span class="tag">Tau tangles</span><span class="tag red">Neuronal loss</span></div></div>
+   <div class="art"><svg viewBox="0 0 520 380" role="img" aria-label="Alzheimer's disease showing amyloid plaques, tau tangles and degenerating neuron">
+    <g fill="none" stroke="#70c5e0" stroke-width="5" stroke-linecap="round"><path d="M86 174 Q140 127 190 163 M87 174 Q135 221 185 190 M310 170 Q374 136 433 173 M310 170 Q370 212 434 185"/></g>
+    <g class="fadecell"><circle cx="227" cy="179" r="48" fill="#285e80" stroke="#8bd8e9" stroke-width="3"/><circle cx="227" cy="179" r="15" fill="#bbebef"/><path d="M198 166 q18 -28 34 0 t33 0 M199 190 q18 29 36 0 t30 0" fill="none" stroke="#c6a5ff" stroke-width="5" stroke-linecap="round"/></g>
+    <g class="drift" fill="#ffc66e" stroke="#ffe0a2" stroke-width="2"><circle cx="107" cy="118" r="10"/><circle cx="127" cy="104" r="8"/><circle cx="142" cy="125" r="9"/><circle cx="124" cy="143" r="7"/><circle cx="376" cy="107" r="9"/><circle cx="396" cy="121" r="8"/><circle cx="415" cy="105" r="9"/></g>
+    <g fill="none" stroke="#c29aff" stroke-width="5" stroke-linecap="round"><path d="M207 169 q-20 -23 0 -35 q20 -10 8 13 q-9 23 15 22 q25 0 14 -19 q-10 -18 10 -20 M212 193 q-19 20 2 28 q20 7 13 -13 q-6 -18 16 -18"/></g>
+    <path d="M267 180 H304" stroke="#ff9ca2" stroke-width="2" stroke-dasharray="5 5"/><text x="122" y="77" fill="#ffdfa4" font-size="11" text-anchor="middle">amyloid-β plaques</text><text x="226" y="262" fill="#d8c0ff" font-size="11" text-anchor="middle">tau tangles</text><text x="391" y="77" fill="#a9dce9" font-size="11" text-anchor="middle">weakened synapses</text>
+    <g class="pulse" opacity=".75"><circle cx="454" cy="246" r="25" fill="#653a56" stroke="#ff8d9d" stroke-width="2"/><path d="M444 236 l20 20 M464 236 l-20 20" stroke="#ffd2d7" stroke-width="3"/></g><text x="454" y="290" fill="#ffbdc5" font-size="11" text-anchor="middle">cell loss</text>
+   </svg><div class="caption">Alzheimer pathology · simplified, not to scale</div></div>
+  </section>
+  <!-- 6 -->
+  <section class="scene" data-title="Alzheimer's symptoms">
+   <div class="copy"><div class="kicker">06 · Alzheimer’s clinical link</div><h2>Memory networks are<br>affected early.</h2><p>Damage often begins in memory-related regions, including the hippocampus and entorhinal cortex. As neuronal connections and cells are lost, atrophy can spread to other brain regions.</p><div class="callout"><b>Clinical progression:</b> difficulty forming new memories → disorientation and language or reasoning difficulties → broader impairment in daily functioning.</div><div class="tags"><span class="tag">Memory impairment</span><span class="tag">Disorientation</span><span class="tag">Cognitive decline</span></div></div>
+   <div class="art"><svg viewBox="0 0 520 380" role="img" aria-label="Hippocampal region and shrinking connected brain networks">
+    <path d="M218 43 C165 25 119 67 138 113 C95 137 115 195 147 207 C129 252 176 283 215 257 C240 294 298 277 302 241 C347 252 382 210 357 174 C391 128 357 81 319 88 C301 46 254 32 218 43Z" fill="#5278aa" opacity=".25" stroke="#8fb6eb" stroke-width="3"/>
+    <path d="M218 68 Q193 101 218 126 Q190 150 212 175 Q190 205 218 229 M218 126 Q261 104 282 136 M212 175 Q260 160 285 189" fill="none" stroke="#84a8dc" stroke-width="4"/>
+    <ellipse cx="250" cy="177" rx="39" ry="18" transform="rotate(-26 250 177)" fill="#ffc66e" opacity=".9" stroke="#ffe0a2" stroke-width="2"/><text x="257" y="218" fill="#ffdda5" font-size="11" text-anchor="middle">hippocampus</text>
+    <g stroke="#78cfe1" stroke-width="3" fill="none"><path d="M340 100 Q393 89 426 124 M341 170 Q401 163 440 196 M326 237 Q381 266 429 247"/></g>
+    <g fill="#6cc2d7"><circle cx="426" cy="124" r="7"/><circle cx="440" cy="196" r="7"/><circle cx="429" cy="247" r="7"/></g>
+    <g fill="#ffb4bd"><path d="M385 104 l12 -12 12 12 -12 12Z"/><path d="M392 185 l12 -12 12 12 -12 12Z"/><path d="M385 244 l12 -12 12 12 -12 12Z"/></g>
+    <text x="400" y="75" fill="#c5d9f2" font-size="11" text-anchor="middle">network connections</text><text x="250" y="320" fill="#ffdda5" font-size="12" text-anchor="middle" font-weight="700">memory circuit affected</text>
+   </svg><div class="caption">Hippocampal and wider network involvement</div></div>
+  </section>
+  <!-- 7 -->
+  <section class="scene" data-title="Parkinson's disease">
+   <div class="copy"><div class="kicker">07 · Parkinson’s disease</div><h2>Dopamine-producing neurons<br>are progressively lost.</h2><p>In Parkinson’s disease, α-synuclein can aggregate inside neurons, forming Lewy-body pathology. Neurons in the substantia nigra—especially dopamine-producing neurons—become dysfunctional and are lost.</p><div class="callout">Protein aggregation and cellular stress can contribute to neuronal injury. Apoptosis may be one contributor to cell loss, but Parkinson’s disease is not explained by apoptosis alone.</div><div class="tags"><span class="tag amber">α-synuclein</span><span class="tag">Lewy bodies</span><span class="tag red">Substantia nigra neuron loss</span></div></div>
+   <div class="art"><svg viewBox="0 0 520 380" role="img" aria-label="Parkinson's disease with alpha synuclein Lewy body inside substantia nigra dopamine neuron">
+    <path d="M68 184 Q105 140 155 174 M68 184 Q111 222 159 198 M155 185 Q194 166 226 185" fill="none" stroke="#78cfe1" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="237" cy="184" r="54" fill="#285e80" stroke="#86d8e9" stroke-width="3"/><circle cx="237" cy="184" r="18" fill="#b8edf0"/>
+    <g class="pulse"><circle cx="252" cy="171" r="18" fill="#bd9aff" opacity=".9"/><circle cx="252" cy="171" r="10" fill="#f0d8ff"/><circle cx="238" cy="187" r="8" fill="#9c78d8"/><circle cx="264" cy="191" r="7" fill="#9c78d8"/></g>
+    <path d="M291 184 H344" stroke="#9db7d3" stroke-width="2" stroke-dasharray="5 6"/><g fill="#ffd27f" class="float"><circle cx="355" cy="171" r="6"/><circle cx="383" cy="189" r="6"/><circle cx="411" cy="171" r="6"/></g>
+    <path d="M344 213 H438" stroke="#ff8e9b" stroke-width="3"/><path d="M354 204 l-10 9 10 9 M428 204 l10 9 -10 9" stroke="#ff8e9b" stroke-width="3" fill="none"/>
+    <text x="237" y="267" fill="#d9c6ff" text-anchor="middle" font-size="11">α-synuclein aggregate</text><text x="386" y="144" fill="#ffdda5" text-anchor="middle" font-size="11">dopamine signal</text><text x="390" y="244" fill="#ffb8c0" text-anchor="middle" font-size="11">reduced output</text>
+    <g class="fadecell"><circle cx="104" cy="286" r="20" fill="#285e80" stroke="#ff8d9d" stroke-width="2"/><circle cx="104" cy="286" r="7" fill="#d1edf0"/></g><path d="M128 286 H172" stroke="#ff8d9d" stroke-dasharray="4 5" stroke-width="2"/><text x="238" y="310" fill="#ffbac0" font-size="12" text-anchor="middle" font-weight="700">substantia nigra cell loss</text>
+   </svg><div class="caption">α-synuclein / dopamine pathway · conceptual illustration</div></div>
+  </section>
+  <!-- 8 -->
+  <section class="scene" data-title="Parkinson's symptoms">
+   <div class="copy"><div class="kicker">08 · Parkinson’s clinical link</div><h2>Less dopamine.<br>Movement becomes difficult.</h2><p>Loss of dopaminergic neurons in the substantia nigra reduces dopamine input to basal-ganglia motor circuits. This disrupts the smooth control of movement.</p><div class="callout"><b>Clinical manifestations:</b> bradykinesia (slowness of movement), resting tremor, rigidity and postural or gait instability.</div><div class="tags"><span class="tag">Bradykinesia</span><span class="tag">Resting tremor</span><span class="tag">Rigidity</span><span class="tag">Postural instability</span></div></div>
+   <div class="art"><svg viewBox="0 0 520 380" role="img" aria-label="Reduced dopamine signal affecting motor circuit and symptoms">
+    <rect x="42" y="65" width="176" height="88" rx="15" fill="#173b59" stroke="#80cbe5" stroke-width="2"/><text x="130" y="97" fill="#dbf4ff" font-size="15" text-anchor="middle" font-weight="700">Substantia nigra</text><text x="130" y="120" fill="#a6cee2" font-size="11" text-anchor="middle">dopamine neurons</text>
+    <path d="M220 109 H302" stroke="#ffc66e" stroke-width="4" stroke-dasharray="6 8"/><path d="M288 99 l14 10 -14 10" stroke="#ffc66e" stroke-width="3" fill="none"/><text x="261" y="88" fill="#ffdda5" font-size="11" text-anchor="middle">reduced dopamine</text>
+    <rect x="308" y="65" width="170" height="88" rx="15" fill="#263252" stroke="#c09aff" stroke-width="2"/><text x="393" y="97" fill="#eaddff" font-size="14" text-anchor="middle" font-weight="700">Motor circuits</text><text x="393" y="120" fill="#c7b2e7" font-size="11" text-anchor="middle">basal ganglia</text>
+    <g transform="translate(93 215)" stroke="#a8c9ed" stroke-width="6" stroke-linecap="round" fill="none"><circle cx="0" cy="0" r="18" fill="#83cfe1" stroke="none"/><path d="M0 20 V76 M0 37 L-35 62 M0 37 L35 62 M0 76 L-27 117 M0 76 L28 117"/></g>
+    <g transform="translate(263 211)" stroke="#a8c9ed" stroke-width="6" stroke-linecap="round" fill="none"><circle cx="0" cy="0" r="18" fill="#83cfe1" stroke="none"/><path d="M0 20 V76 M0 37 L-35 62 M0 37 L35 62 M0 76 L-27 117 M0 76 L28 117"/></g>
+    <path d="M119 230 q-12 8 0 17 q12 -9 0 -17 M289 230 q-12 8 0 17 q12 -9 0 -17" stroke="#ffb5bd" stroke-width="3" fill="none"/><text x="93" y="356" fill="#c7dbef" font-size="11" text-anchor="middle">normal movement</text><text x="263" y="356" fill="#ffbec5" font-size="11" text-anchor="middle">slowed / rigid</text>
+    <text x="408" y="230" fill="#ffbec5" font-size="11" text-anchor="middle">Tremor</text><text x="408" y="252" fill="#ffbec5" font-size="11" text-anchor="middle">Rigidity</text><text x="408" y="274" fill="#ffbec5" font-size="11" text-anchor="middle">Bradykinesia</text><text x="408" y="296" fill="#ffbec5" font-size="11" text-anchor="middle">Gait changes</text>
+   </svg><div class="caption">Simplified motor circuit illustration</div></div>
+  </section>
+  <!-- 9 -->
+  <section class="scene" data-title="Apoptosis and neuronal loss">
+   <div class="copy"><div class="kicker">09 · Cell-death link</div><h2>When cellular stress<br>cannot be resolved…</h2><p>Persistent protein stress and cellular injury can shift a neuron from adaptation toward programmed cell death. Apoptosis contributes to the loss of vulnerable neurons in neurodegenerative disease.</p><div class="callout"><b>Keep the distinction clear:</b> in many brain tumours, cells evade apoptosis and keep dividing; in neurodegeneration, vulnerable neurons progressively dysfunction and are lost. The balance of cell fate is different.</div><div class="tags"><span class="tag amber">Tumour: survival advantage</span><span class="tag red">Neurodegeneration: cell loss</span></div></div>
+   <div class="art"><svg viewBox="0 0 520 380" role="img" aria-label="Comparison of apoptosis evasion in tumour and neuronal apoptosis in neurodegeneration">
+    <rect x="22" y="49" width="224" height="282" rx="18" fill="#3a2d25" opacity=".55" stroke="#ffc66e" stroke-width="2"/><rect x="274" y="49" width="224" height="282" rx="18" fill="#3b283c" opacity=".62" stroke="#d2a4ff" stroke-width="2"/>
+    <text x="134" y="79" fill="#ffdda5" font-size="14" text-anchor="middle" font-weight="700">BRAIN TUMOUR</text><text x="386" y="79" fill="#e4ceff" font-size="14" text-anchor="middle" font-weight="700">NEURODEGENERATION</text>
+    <g class="pulse"><circle cx="134" cy="163" r="48" fill="#8a5831" stroke="#ffc66e" stroke-width="3"/><circle cx="134" cy="163" r="17" fill="#ffe0a4"/><path d="M104 133 l60 60 M164 133 l-60 60" stroke="#6b421f" stroke-width="3"/></g><path d="M89 230 H179" stroke="#ffc66e" stroke-width="4"/><path d="M167 220 l12 10 -12 10" stroke="#ffc66e" stroke-width="3" fill="none"/><text x="134" y="263" fill="#ffe1b0" font-size="12" text-anchor="middle">apoptosis evasion</text><text x="134" y="283" fill="#e6c99f" font-size="10" text-anchor="middle">survival + proliferation</text>
+    <g class="fadecell"><circle cx="386" cy="163" r="43" fill="#2b617f" stroke="#a4d9e7" stroke-width="3"/><circle cx="386" cy="163" r="14" fill="#d3f2f3"/><path d="M354 132 l64 62 M418 132 l-64 62" stroke="#ff9eaa" stroke-width="3"/></g><path d="M340 230 H431" stroke="#ff91a2" stroke-width="3" stroke-dasharray="5 6"/><text x="386" y="263" fill="#ffd1d8" font-size="12" text-anchor="middle">apoptosis contribution</text><text x="386" y="283" fill="#dfc6e8" font-size="10" text-anchor="middle">neuronal loss</text>
+   </svg><div class="caption">Conceptual comparison · cell fate differs by disease</div></div>
+  </section>
+  <!-- 10 -->
+  <section class="scene single" data-title="Take-home message">
+   <div class="copy" style="max-width:850px;margin:auto;text-align:center"><div class="kicker">10 · Take-home message</div><h2>Two very different problems<br>of cellular fate.</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0;text-align:left">
+    <div style="padding:18px;border:1px solid #967044;border-radius:14px;background:#4d35231f"><div style="color:#ffd28a;font-weight:800;font-size:13px;letter-spacing:.08em">BRAIN TUMOUR</div><div style="font-size:23px;font-weight:800;margin:8px 0">Too much survival</div><div style="font-size:13px;color:#c7d4e2;line-height:1.5">Uncontrolled tumour-cell proliferation + evasion of apoptosis → tumour growth and local brain dysfunction.</div></div>
+    <div style="padding:18px;border:1px solid #936da9;border-radius:14px;background:#432e4d24"><div style="color:#dfc4ff;font-weight:800;font-size:13px;letter-spacing:.08em">NEURODEGENERATION</div><div style="font-size:23px;font-weight:800;margin:8px 0">Too much cell loss</div><div style="font-size:13px;color:#c7d4e2;line-height:1.5">Protein aggregation + cellular stress + neuronal dysfunction and loss → progressive neurological symptoms.</div></div>
+   </div><p style="font-size:16px;color:#e3efff">Understanding how cells respond to stress—and whether they survive, divide or die—connects pathology to neurological disease.</p><div class="source">Apoptosis and ER-stress framework from the supplied pathology notes; disease-specific features and symptom links are supported by NIA, NINDS and NCI references.</div></div>
+  </section>
+ </main>
+ <nav class="controls" aria-label="Animation controls">
+  <div class="left-controls"><button class="btn" id="prev" type="button">← Previous</button><button class="btn primary" id="play" type="button">▶ Play</button><button class="btn" id="next" type="button">Next →</button></div>
+  <div class="progress" id="progress" aria-label="Choose scene"></div>
+  <div class="right-controls"><span class="counter" id="counter">1 / 10</span><button class="btn" id="restart" type="button">↺ Restart</button></div>
+ </nav>
+ <div class="note">Use Play for automatic playback, or Previous / Next to present one scene at a time. Press ← / → on your keyboard to navigate. This is an educational schematic, not a diagnostic or mechanistic model to scale.</div>
+ <div class="legend"><span><i class="swatch" style="background:#ffc66e"></i> Tumour / protein aggregates</span><span><i class="swatch" style="background:#80cbe5"></i> Neurons / neural connections</span><span><i class="swatch" style="background:#ff7b87"></i> Injury / cell loss</span><span><i class="swatch" style="background:#c09aff"></i> Abnormal protein structures</span></div>
+</div>
+<script>
+(()=>{
+ const scenes=[...document.querySelectorAll('.scene')];
+ const prev=document.getElementById('prev'),next=document.getElementById('next'),play=document.getElementById('play'),restart=document.getElementById('restart'),counter=document.getElementById('counter'),progress=document.getElementById('progress');
+ let index=0,timer=null;
+ scenes.forEach((s,i)=>{const b=document.createElement('button');b.className='dot'+(i===0?' active':'');b.type='button';b.title=`Scene ${i+1}: ${s.dataset.title}`;b.setAttribute('aria-label',b.title);b.addEventListener('click',()=>{stop();show(i)});progress.appendChild(b)});
+ const dots=[...progress.children];
+ function show(i){index=Math.max(0,Math.min(scenes.length-1,i));scenes.forEach((s,n)=>s.classList.toggle('active',n===index));dots.forEach((d,n)=>d.classList.toggle('active',n===index));counter.textContent=`${index+1} / ${scenes.length}`;prev.disabled=index===0;next.disabled=index===scenes.length-1;}
+ function stop(){if(timer){clearInterval(timer);timer=null}play.textContent='▶ Play'}
+ function advance(){if(index>=scenes.length-1){stop();return}show(index+1)}
+ function start(){if(timer){stop();return}if(index===scenes.length-1)show(0);play.textContent='Ⅱ Pause';timer=setInterval(advance,7200)}
+ prev.addEventListener('click',()=>{stop();show(index-1)});next.addEventListener('click',()=>{stop();show(index+1)});play.addEventListener('click',start);restart.addEventListener('click',()=>{stop();show(0)});
+ document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){stop();show(index+1)}if(e.key==='ArrowLeft'){stop();show(index-1)}if(e.key===' '&&e.target===document.body){e.preventDefault();start()}});
+ show(0);
+})();
+</script>
+</body>
+</html>
